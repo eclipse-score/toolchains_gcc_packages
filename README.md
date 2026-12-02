@@ -33,7 +33,9 @@ All configs are pinned to the following component versions:
 | binutils | `2.34` | `2.46.1` |
 | glibc | `2.31` | `2.39` |
 
-All configs enable C++ support and build a static toolchain.
+All configs enable C++ support.
+
+The toolchain's host tools (the compiler drivers, `cc1`/`cc1plus`, binutils) are linked dynamically against the host's glibc, while libstdc++ and libgcc are linked statically into them. Dynamic linking lets build tracers that use `LD_PRELOAD`, such as CodeQL's C/C++ tracer, observe the compilers. In return, the machine that runs the toolchain needs a glibc at least as new as the symbols the host tools were built against: with the `ubuntu:24.04` build image this is glibc 2.38 or newer. The libraries the toolchain builds for the target are unaffected.
 
 ## Repository Layout
 
